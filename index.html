@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Telegram WebApp Test</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+            padding: 20px;
+        }
+        button {
+            padding: 12px 20px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🎉 Привет из Telegram WebApp!</h2>
+
+<p id="user-info">Загружаем данные…</p>
+
+<button id="send">Отправить сообщение боту</button>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // делает окно высоким
+
+    // показываем информацию о пользователе
+    const user = tg.initDataUnsafe?.user;
+    document.getElementById("user-info").innerHTML =
+        `Пользователь: <b>${user?.first_name || "Неизвестно"}</b>`;
+
+    // отправка данных боту
+    document.getElementById("send").onclick = () => {
+        tg.sendData("Привет, бот! Это сообщение из WebApp 🎉");
+    };
+</script>
+
+</body>
+</html>
